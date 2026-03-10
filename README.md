@@ -62,16 +62,39 @@ Quiet mode (headers only):
 python header_inspect.py -q https://example.com
 ```
 
+Disable colored output:
+```bash
+python header_inspect.py --no-color https://example.com
+```
+
+Force colored output (e.g., for piping to a file):
+```bash
+python header_inspect.py --force-color https://example.com
+```
+
 ## Output
 
 Default output shows:
 - Request URL (and final URL if redirected)
-- Status code
+- Status code (color-coded by status type)
 - Response time
 - Timestamp
 - All headers sorted alphabetically
 
 Security check adds a quick analysis of common security headers like HSTS, CSP, X-Frame-Options, etc.
+
+## Colors
+
+Output is colorized by default when running in a terminal:
+- **Green**: 2xx status codes, security headers present
+- **Cyan**: 3xx status codes, header names
+- **Yellow**: 4xx status codes
+- **Red**: 5xx status codes, missing security headers
+
+Colors are automatically disabled when:
+- Output is piped to a file or another command
+- The `NO_COLOR` environment variable is set
+- The `--no-color` flag is used
 
 ## Notes
 
